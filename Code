@@ -1,0 +1,73 @@
+clc;
+
+clear;
+
+close all;
+
+% Number of samples
+
+N = 1000;
+
+% Time vector
+
+t = linspace(0,1,N);
+
+% Transmitted radar signal (sine pulse)
+
+tx = sin(2*pi*20*t);
+
+% Simulated target delay
+
+delay = 200;
+
+% Received signal (echo from target)
+
+rx = [zeros(1,delay) tx(1:N-delay)];
+
+% Add noise
+
+noise = 0.5*randn(1,N);
+
+#
+
+rx = rx + noise;
+
+% Matched filter (time reversed transmitted signal)
+
+matched_filter = fliplr(tx);
+
+% Apply matched filter using convolution
+
+output = conv(rx, matched_filter, 'same');
+
+% Plot signals
+
+figure;
+
+subplot(3,1,1)
+
+plot(t,tx)
+
+title('Transmitted Radar Signal')
+
+xlabel('Time')
+
+ylabel('Amplitude')
+
+subplot(3,1,2)
+
+plot(t,rx)
+
+title('Received Signal with Noise')
+
+xlabel('Time')
+
+ylabel('Amplitude')
+
+subplot(3,1,3)
+
+plot(output)
+
+title('Matched Filter Output (Target Detection)')
+
+xlabel('Samples')
